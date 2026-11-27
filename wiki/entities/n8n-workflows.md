@@ -2,21 +2,21 @@
 title: n8n Workflows
 category: entity
 updated: 2026-05-11
-sources: [n8n Cloud aimarketer3.app.n8n.cloud]
+sources: [n8n Cloud izoweliqijum.app.n8n.cloud]
 ---
 
 # n8n Workflows
 
-Инстанс: `https://aimarketer3.app.n8n.cloud`  
+Инстанс: `https://izoweliqijum.app.n8n.cloud`  
 MCP подключён через `/root/.mcp.json` (stdio, локальный пакет `/root/.claude/mcp-servers/n8n-mcp`)
 
 ---
 
 ## Workflow 1: Landing Page Leads
 
-**ID:** `GWG1ClTX3Dprtxxk`  
+**ID:** `XhWUaX1NSLH1yrrx`  
 **Статус:** Active  
-**Webhook:** `POST https://aimarketer3.app.n8n.cloud/webhook/landing-form`
+**Webhook:** `POST https://izoweliqijum.app.n8n.cloud/webhook/landing-form`
 
 ### Граф нод
 
@@ -63,9 +63,9 @@ MCP подключён через `/root/.mcp.json` (stdio, локальный �
 
 ## Workflow 2: PDF Upload
 
-**ID:** `lDDhi4nob5g1EOrX`  
+**ID:** `mZyxVHENCCPr6D70`  
 **Статус:** Active  
-**Webhook:** `POST https://aimarketer3.app.n8n.cloud/webhook/landing-form-pdf`
+**Webhook:** `POST https://izoweliqijum.app.n8n.cloud/webhook/landing-form-pdf`
 
 ### Граф нод
 
@@ -97,7 +97,7 @@ MCP подключён через `/root/.mcp.json` (stdio, локальный �
     "command": "node",
     "args": ["/root/.claude/mcp-servers/n8n-mcp/dist/mcp/index.js"],
     "env": {
-      "N8N_API_URL": "https://aimarketer3.app.n8n.cloud",
+      "N8N_API_URL": "https://izoweliqijum.app.n8n.cloud",
       "N8N_API_KEY": "eyJ...бессрочный public-api ключ..."
     }
   }

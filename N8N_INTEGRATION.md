@@ -2,15 +2,15 @@
 
 ## Workflow
 
-- **ID:** `GWG1ClTX3Dprtxxk`
-- **Ссылка:** https://aimarketer3.app.n8n.cloud/workflow/GWG1ClTX3Dprtxxk
+- **ID:** `XhWUaX1NSLH1yrrx`
+- **Ссылка:** https://izoweliqijum.app.n8n.cloud/workflow/XhWUaX1NSLH1yrrx
 - **Статус:** создан через MCP, требует активации
 
 ## Webhook URL
 
 ```
-Production: https://aimarketer3.app.n8n.cloud/webhook/landing-form
-Test:       https://aimarketer3.app.n8n.cloud/webhook-test/landing-form
+Production: https://izoweliqijum.app.n8n.cloud/webhook/landing-form
+Test:       https://izoweliqijum.app.n8n.cloud/webhook-test/landing-form
 ```
 
 Этот URL уже прописан в `index.html` (строка 592).
@@ -19,7 +19,7 @@ Test:       https://aimarketer3.app.n8n.cloud/webhook-test/landing-form
 
 ## Шаг 1: Открыть Workflow
 
-Перейдите по ссылке: https://aimarketer3.app.n8n.cloud/workflow/GWG1ClTX3Dprtxxk
+Перейдите по ссылке: https://izoweliqijum.app.n8n.cloud/workflow/XhWUaX1NSLH1yrrx
 
 (Файл `n8n-workflow.json` в репозитории — резервная копия для ручного импорта, если понадобится.)
 

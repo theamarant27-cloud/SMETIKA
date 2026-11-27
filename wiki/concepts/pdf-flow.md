@@ -2,7 +2,7 @@
 title: Путь PDF файла (PDF Flow)
 category: concept
 updated: 2026-05-11
-sources: [index.html, n8n workflow lDDhi4nob5g1EOrX]
+sources: [index.html, n8n workflow mZyxVHENCCPr6D70]
 ---
 
 # Путь PDF файла (PDF Flow)
@@ -27,7 +27,7 @@ setStatus("Заявка принята! Загружаем файл...")
         ▼
 FormData: { name, contact, pdf (binary) }
 
-POST https://aimarketer3.app.n8n.cloud/webhook/landing-form-pdf
+POST https://izoweliqijum.app.n8n.cloud/webhook/landing-form-pdf
         │
         ├─ Ошибка → "Заявка отправлена. Файл не загрузился — пришлите в Telegram."
         │
@@ -86,5 +86,5 @@ const pdfFile = fileInput?.files?.[0] ?? null;
 ## Связанные страницы
 
 - [[concepts/lead-flow]] — Шаг 1 (заявка), после которого запускается PDF flow
-- [[entities/n8n-workflows]] — Workflow "PDF Upload" (lDDhi4nob5g1EOrX)
+- [[entities/n8n-workflows]] — Workflow "PDF Upload" (mZyxVHENCCPr6D70)
 - [[entities/vps-backend]] — альтернативное хранилище PDF (не активно)

@@ -58,8 +58,8 @@ sources: [index.html]
 ### Константы (строки ~595–597)
 
 ```js
-const WEBHOOK_URL     = "https://aimarketer3.app.n8n.cloud/webhook/landing-form";
-const PDF_WEBHOOK_URL = "https://aimarketer3.app.n8n.cloud/webhook/landing-form-pdf";
+const WEBHOOK_URL     = "https://izoweliqijum.app.n8n.cloud/webhook/landing-form";
+const PDF_WEBHOOK_URL = "https://izoweliqijum.app.n8n.cloud/webhook/landing-form-pdf";
 ```
 
 ### Статусы UI

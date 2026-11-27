@@ -2,7 +2,7 @@
 title: Путь заявки (Lead Flow)
 category: concept
 updated: 2026-05-11
-sources: [index.html, n8n workflows GWG1ClTX3Dprtxxk]
+sources: [index.html, n8n workflows XhWUaX1NSLH1yrrx]
 ---
 
 # Путь заявки (Lead Flow)
@@ -26,7 +26,7 @@ sources: [index.html, n8n workflows GWG1ClTX3Dprtxxk]
 FormData.delete("pdf")  ← PDF удаляется из основного запроса
         │
         ▼
-POST https://aimarketer3.app.n8n.cloud/webhook/landing-form
+POST https://izoweliqijum.app.n8n.cloud/webhook/landing-form
         │
         ├─ HTTP 500 → "Не удалось отправить заявку."
         │

@@ -73,7 +73,7 @@ HTML-таблица с полями: Имя, Телефон, Компания, P
 | Пакет | `/root/.claude/mcp-servers/n8n-mcp/` (v2.36.1) |
 | Конфиг | `/root/.mcp.json` (ключ `n8n-mcp`) |
 | Протокол | stdio |
-| N8N_API_URL | `https://aimarketer3.app.n8n.cloud` |
+| N8N_API_URL | `https://izoweliqijum.app.n8n.cloud` |
 | API ключ | Бессрочный `public-api` JWT (выдан 2026-05-09) |
 
 Доступные инструменты: `n8n_create_workflow`, `n8n_update_partial_workflow`, `n8n_get_workflow`, `n8n_list_workflows`, `n8n_executions`, `search_nodes`, `get_node` и др.
