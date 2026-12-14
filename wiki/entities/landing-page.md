@@ -2,7 +2,7 @@
 title: Лендинг SMETIKA
 category: entity
 updated: 2026-12-14
-sources: [index.html, js/lead-form.js, js/theme.js, LOCAL_PREVIEW.md, QA_REPORT.md]
+sources: [index.html, js/lead-form.js, js/preview.js, LOCAL_PREVIEW.md, QA_REPORT.md]
 ---
 
 # Лендинг SMETIKA
@@ -11,7 +11,7 @@ sources: [index.html, js/lead-form.js, js/theme.js, LOCAL_PREVIEW.md, QA_REPORT.
 
 ## Просмотр и материалы
 
-Статическая разметка, отдельные CSS и JS, Inter Tight, Manrope и IBM Plex Mono в локальных WOFF2. Локальный Three.js отвечает за изометрический Hero и узел потолка. Резервные изображения для мобильных и reduced motion. Палитры current и reference задаются на html, временный переключатель отмечен комментарием TEMP_THEME_SWITCHER.
+Статическая разметка, отдельные CSS и JS, Inter Tight, Manrope и IBM Plex Mono в локальных WOFF2. Локальный Three.js отвечает за изометрический Hero и узел потолка. Резервные изображения для мобильных и reduced motion. Закреплена палитра reference. Блок 03 содержит шесть карточек возможностей. Цена внедрения под ключ от 250 000 ₽. Все семь снимков обновлены по демопанели и тестовой книге BULAR.
 
 [Локальный запуск](../../LOCAL_PREVIEW.md) · [Слоты и генерация](../../ASSETS_PROMPTS.md) · [Проверки](../../QA_REPORT.md).
 

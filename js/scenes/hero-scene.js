@@ -164,7 +164,6 @@ export function build(T, scene, color) {
   palette();
   return {
     camera,
-    palette,
     resize(aspect) {
       camera.top = 8 / aspect;
       camera.bottom = -8 / aspect;

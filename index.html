@@ -38,7 +38,7 @@
           {
             "@type": "Offer",
             "name": "Внедрение под ключ",
-            "price": "300000",
+            "price": "250000",
             "priceCurrency": "RUB",
             "description": "Установка на изолированном VPS под брендом клиента, корпоративный веб-интерфейс, интеграция с номенклатурой поставщиков.",
             "url": "https://smetika.pro/#pricing"
@@ -124,12 +124,11 @@
     <link rel="stylesheet" href="css/fonts.css" />
     <link rel="stylesheet" href="css/site.css" />
     <link rel="stylesheet" href="css/responsive.css" />
-    <script src="js/theme.js"></script>
+    <script src="js/preview.js"></script>
     <script defer src="js/analytics.js"></script>
     <script defer src="js/lead-form.js"></script>
     <script type="module" src="js/main.js"></script>
-    <!-- TEMP_THEME_SWITCHER -->
-    <script defer src="js/temp-theme-switcher.js"></script>
+    <script type="module" src="js/scenes/scene-manager.js"></script>
   </head>
   <body>
     <noscript><img src="https://mc.yandex.ru/watch/109376168" hidden alt="" /></noscript>
@@ -335,13 +334,6 @@
             <i></i>
           </div>
           <h2 class="sr">Что умеет ИИ-сервис Smetika для расчёта смет?</h2>
-          <div id="map" hidden>
-            <div class="map-tabs"></div>
-            <div class="plot">
-              <svg aria-hidden="true" viewBox="0 0 1000 600" preserveAspectRatio="none"></svg>
-            </div>
-            <p class="readout" aria-live="polite"></p>
-          </div>
           <div class="bridge" aria-hidden="true">
             Чертёж
             <i class="bars"></i>
@@ -426,17 +418,17 @@
                 <source src="Promo_video.mp4" type="video/mp4" />
                 <track kind="captions" src="assets/promo-ru.vtt" srclang="ru" label="Русский" />
               </video>
-              <p>Реальный расчёт. Реальный объект. Никакого монтажа.</p>
+              <p>Реальный расчёт. Реальный объект. Никакого монтажа. В ролике показана предыдущая версия интерфейса.</p>
             </div>
             <div class="screens">
               <div class="tabs">
                 <button>01 PDF</button>
-                <button>02 Анализ</button>
-                <button>03 Excel</button>
+                <button>02 Расчёт</button>
+                <button>03 Закупки</button>
               </div>
               <figure class="shot" data-shot="upload-pdf" data-src="assets/images/screenshots/upload-pdf.webp">
                 <figcaption>
-                  <span>S03 / Загрузка PDF</span>
+                  <span>S03 / Загрузка PDF и выбор работ</span>
                   <span>16:9</span>
                 </figcaption>
                 <div style="aspect-ratio: 16/9" class="glass">
@@ -444,7 +436,7 @@
                     <svg class="cad" viewBox="0 0 160 140" aria-hidden="true">
                       <use href="assets/svg/drawings.svg#load" />
                     </svg>
-                    <small>Место для снимка экрана · S03</small>
+                    <small>Загрузка снимка · S03</small>
                   </span>
                 </div>
               </figure>
@@ -454,7 +446,7 @@
                 data-src="assets/images/screenshots/recognition.webp"
               >
                 <figcaption>
-                  <span>S04 / Распознавание PDF</span>
+                  <span>S04 / Расчёт по помещениям</span>
                   <span>16:9</span>
                 </figcaption>
                 <div style="aspect-ratio: 16/9" class="glass">
@@ -462,7 +454,7 @@
                     <svg class="cad" viewBox="0 0 160 140" aria-hidden="true">
                       <use href="assets/svg/drawings.svg#plan" />
                     </svg>
-                    <small>Место для снимка экрана · S04</small>
+                    <small>Загрузка снимка · S04</small>
                   </span>
                 </div>
               </figure>
@@ -472,7 +464,7 @@
                 data-src="assets/images/screenshots/estimate-result.webp"
               >
                 <figcaption>
-                  <span>S05 / Смета по помещениям</span>
+                  <span>S05 / Спецификация профилей</span>
                   <span>16:9</span>
                 </figcaption>
                 <div style="aspect-ratio: 16/9" class="glass">
@@ -480,7 +472,7 @@
                     <svg class="cad" viewBox="0 0 160 140" aria-hidden="true">
                       <use href="assets/svg/drawings.svg#table" />
                     </svg>
-                    <small>Место для снимка экрана · S05</small>
+                    <small>Загрузка снимка · S05</small>
                   </span>
                 </div>
               </figure>
@@ -508,7 +500,7 @@
             </p>
           </div>
           <div class="pair">
-            <figure class="shot" data-shot="review-plan">
+            <figure class="shot" data-shot="review-plan" data-src="assets/images/screenshots/review-plan.webp">
               <figcaption>
                 <span>S01 / Сверка плана и таблицы</span>
                 <span>16:10</span>
@@ -518,7 +510,7 @@
                   <svg class="cad" viewBox="0 0 160 140" aria-hidden="true">
                     <use href="assets/svg/drawings.svg#plan" />
                   </svg>
-                  <small>Место для снимка экрана · S01</small>
+                  <small>Загрузка снимка · S01</small>
                 </span>
               </div>
             </figure>
@@ -528,7 +520,7 @@
               data-src="assets/images/screenshots/excel-confidence.webp"
             >
               <figcaption>
-                <span>S02 / Проверка строк сметы</span>
+                <span>S02 / Проверка размеров в Excel</span>
                 <span>3:2</span>
               </figcaption>
               <div style="aspect-ratio: 3/2" class="glass">
@@ -536,7 +528,7 @@
                   <svg class="cad" viewBox="0 0 160 140" aria-hidden="true">
                     <use href="assets/svg/drawings.svg#table" />
                   </svg>
-                  <small>Место для снимка экрана · S02</small>
+                  <small>Загрузка снимка · S02</small>
                 </span>
               </div>
             </figure>
@@ -588,7 +580,7 @@
             </p>
           </div>
           <div class="pair">
-            <figure class="shot" data-shot="project-kanban">
+            <figure class="shot" data-shot="project-kanban" data-src="assets/images/screenshots/project-kanban.webp">
               <figcaption>
                 <span>S06 / Задачи по объекту</span>
                 <span>16:10</span>
@@ -598,11 +590,11 @@
                   <svg class="cad" viewBox="0 0 160 140" aria-hidden="true">
                     <use href="assets/svg/drawings.svg#board" />
                   </svg>
-                  <small>Место для снимка экрана · S06</small>
+                  <small>Загрузка снимка · S06</small>
                 </span>
               </div>
             </figure>
-            <figure class="shot" data-shot="work-report">
+            <figure class="shot" data-shot="work-report" data-src="assets/images/screenshots/work-report.webp">
               <figcaption>
                 <span>S07 / Акт выполненных работ</span>
                 <span>3:2</span>
@@ -612,7 +604,7 @@
                   <svg class="cad" viewBox="0 0 160 140" aria-hidden="true">
                     <use href="assets/svg/drawings.svg#table" />
                   </svg>
-                  <small>Место для снимка экрана · S07</small>
+                  <small>Загрузка снимка · S07</small>
                 </span>
               </div>
             </figure>
@@ -899,7 +891,7 @@
             <article>
               <small>02 / Рекомендуем</small>
               <h3>Внедрение под ключ</h3>
-              <strong>от 300 000 ₽</strong>
+              <strong>от 250 000 ₽</strong>
               <p>единоразово · + инфраструктура ~9 000 ₽/мес · + поддержка 20 000 ₽/мес</p>
               <ul>
                 <li>Установка на изолированном VPS</li>
@@ -911,13 +903,13 @@
             </article>
           </div>
           <h3>Экономика внедрения</h3>
-          <p>Стоимость системы 300 000 ₽ — это всего 2 месяца зарплаты одного среднего сметчика.</p>
+          <p>При зарплате сметчика 125 000 ₽ в месяц стартовая цена внедрения равна двум его окладам.</p>
           <table>
             <caption>Экономика внедрения Smetika</caption>
             <tbody>
               <tr>
                 <td>
-                  <div>300 000 ₽</div>
+                  <div>от 250 000 ₽</div>
                   <div>Внедрение — единоразовый платёж</div>
                 </td>
               </tr>

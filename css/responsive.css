@@ -95,9 +95,6 @@
   .kpi {
     padding-top: 40px;
   }
-  .plot {
-    width: 100%;
-  }
   .footer-info {
     flex-wrap: wrap;
   }
@@ -234,23 +231,6 @@
   }
   .lined:before {
     height: 30px;
-  }
-  .map-tabs {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    font-size: 11px;
-  }
-  .map-tabs button {
-    text-align: left;
-  }
-  .plot {
-    aspect-ratio: 1.12;
-  }
-  .plot button {
-    font: 500 12px/1.18 Manrope;
-    max-width: 100px;
-    white-space: normal;
-    padding: 4px;
   }
   .bridge {
     margin-top: 28px;

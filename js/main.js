@@ -1,5 +1,3 @@
-import { initMap } from "./graphics/radial-diagram.js";
-
 const menu = document.querySelector("#menu");
 const toggle = document.querySelector(".menu-toggle");
 function setOpen(open) {
@@ -39,8 +37,10 @@ function mountShot(frame) {
     };
     frame.querySelector(".glass").replaceChildren(button);
   };
-  const source = frame.dataset.src;
-  if (source) image.src = source;
+  image.onerror = () => {
+    frame.querySelector(".glass small").textContent = "Снимок недоступен · " + image.alt.split(" / ")[0];
+  };
+  image.src = frame.dataset.src;
 }
 const shots = new IntersectionObserver(
   (entries) => {
@@ -102,5 +102,3 @@ for (const rail of document.querySelectorAll("[data-rail]")) {
   new ResizeObserver(sync).observe(track);
   sync();
 }
-initMap();
-import("./scenes/scene-manager.js").catch(() => {});

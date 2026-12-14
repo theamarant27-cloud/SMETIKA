@@ -25,22 +25,7 @@
   --display: "Inter Tight", Arial, sans-serif;
   --mono: "IBM Plex Mono", monospace;
 }
-:root[data-theme="current"] {
-  --paper: #f7f5ef;
-  --stock: #efebe1;
-  --panel: #14171c;
-  --deep: #0f1114;
-  --ink: #14171c;
-  --muted: #4b5158;
-  --dim: #7a828c;
-  --accent: #e8601c;
-  --hover: #c24a12;
-  --light: #f7f5ef;
-  --silver: #c5cad0;
-  --signal: #ff8e57;
-  --metal: #fff9ed;
-  --steel: #bab3a5;
-}
+
 * {
   box-sizing: border-box;
 }
@@ -171,8 +156,6 @@ small,
 .shot figcaption,
 .hero-note,
 .scene-tag,
-.map-tabs,
-.readout,
 .tabs {
   display: block;
   font: 500 clamp(11px, 0.86vw, 15px)/1.4 var(--mono);
@@ -443,9 +426,7 @@ h1 {
 .hero-scene.ready {
   background-image: none;
 }
-[data-theme="current"] .hero-scene:not(.ready) {
-  filter: sepia(0.15) saturate(0.93);
-}
+
 @media (prefers-reduced-motion: no-preference) {
   .hero-scene {
     animation: arrive 1.1s cubic-bezier(0.15, 0.7, 0.25, 1);
@@ -661,77 +642,21 @@ article p,
   background: repeating-linear-gradient(#0003 0 4px, transparent 4px 10px);
   mask-image: linear-gradient(black, transparent);
 }
-#map {
-  margin-block: 4vw;
-}
-.map-tabs,
 .tabs {
   display: flex;
   justify-content: space-between;
   gap: 6px;
   flex-wrap: wrap;
 }
-.map-tabs button,
 .tabs button {
   text-transform: inherit;
   min-height: 44px;
   border-bottom: 1px solid transparent;
   padding: 6px 0;
 }
-.map-tabs button:before {
-  content: "";
-  display: inline-block;
-  background: currentColor;
-  width: 7px;
-  height: 12px;
-  margin-right: 8px;
-  vertical-align: middle;
-}
-.map-tabs button[aria-pressed="true"],
-.tabs button[aria-pressed="true"],
-.plot button[aria-pressed="true"],
-.plot button:hover {
-  color: var(--signal);
-}
 .tabs button[aria-pressed="true"] {
+  color: var(--signal);
   border-color: currentColor;
-}
-.plot {
-  position: relative;
-  margin: 1.5em auto;
-  width: min(96%, 1160px);
-  aspect-ratio: 1.85;
-}
-.plot svg {
-  width: 100%;
-  height: 100%;
-  position: absolute;
-  overflow: visible;
-}
-.plot line {
-  stroke: var(--silver);
-  opacity: 0.35;
-  vector-effect: non-scaling-stroke;
-}
-.plot line.on {
-  stroke: var(--accent);
-  opacity: 1;
-  stroke-width: 2;
-}
-.plot button {
-  position: absolute;
-  transform: translate(-50%, -50%);
-  color: var(--silver);
-  font-size: clamp(13px, 1.05vw, 18px);
-  padding: 6px;
-  white-space: nowrap;
-  background: var(--deep);
-}
-.readout {
-  margin: auto;
-  text-align: center;
-  min-height: 3em;
-  max-width: 85ch;
 }
 .bridge {
   font: 500 min(8.9vw, 147px)/1 var(--display);

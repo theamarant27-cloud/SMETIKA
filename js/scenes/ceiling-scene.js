@@ -93,11 +93,6 @@ export function build(T, scene, color) {
   box(rig, steel, 24, 0.2, 24, 0, -0.3, 0);
   return {
     camera,
-    palette() {
-      accent.color.set(color("accent"));
-      steel.color.set(color("steel"));
-      paint.color.set(color("metal"));
-    },
     resize(aspect) {
       camera.aspect = aspect;
       camera.updateProjectionMatrix();

@@ -57,10 +57,6 @@ async function mount(target) {
       model.resize(w / h);
       draw(performance.now());
     }
-    function palette() {
-      model.palette();
-      draw(performance.now());
-    }
     const resizeObserver = new ResizeObserver(resize);
     state.animate = animate;
     state.destroy = () => {
@@ -68,7 +64,6 @@ async function mount(target) {
       document.removeEventListener("visibilitychange", animate);
       window.removeEventListener("scroll", animate);
       window.removeEventListener("pointermove", animate);
-      window.removeEventListener("palettechange", palette);
       resizeObserver.disconnect();
       target.classList.remove("ready");
       canvas.remove();
@@ -96,7 +91,6 @@ async function mount(target) {
     window.addEventListener("scroll", animate, { passive: true });
     window.addEventListener("pointermove", animate, { passive: true });
     document.addEventListener("visibilitychange", animate);
-    window.addEventListener("palettechange", palette);
     resizeObserver.observe(target);
     resize();
     target.append(canvas);
