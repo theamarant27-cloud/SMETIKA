@@ -14,11 +14,71 @@
   if (preview) {
     document.querySelector("[data-preview]").hidden = false;
     submit.textContent = "Проверить отправку локально";
-  } else {
-    const script = document.createElement("script");
-    script.src = "https://challenges.cloudflare.com/turnstile/v0/api.js";
-    script.async = true;
-    document.head.append(script);
+  }
+  const verification = form.querySelector("[data-verification]");
+  const verificationError = "Проверка не пройдена. Повторите отправку или напишите нам в Telegram.";
+  const deliveryError = "Не удалось подтвердить отправку. Повторите попытку или напишите нам в Telegram.";
+  let widgetId;
+
+  function loadTurnstile() {
+    if (window.turnstile) return Promise.resolve(window.turnstile);
+    return new Promise((resolve, reject) => {
+      const script = document.createElement("script");
+      function fail() {
+        clearTimeout(timer);
+        script.remove();
+        reject(new Error(verificationError));
+      }
+      const timer = setTimeout(fail, 15000);
+      script.src = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
+      script.async = true;
+      script.onerror = fail;
+      script.onload = () => {
+        clearTimeout(timer);
+        if (window.turnstile) resolve(window.turnstile);
+        else fail();
+      };
+      document.head.append(script);
+    });
+  }
+
+  function clearWidget() {
+    if (widgetId != null) window.turnstile.remove(widgetId);
+    widgetId = null;
+    verification.hidden = true;
+  }
+
+  // Render on submit so time spent reading the page never ages a verification token.
+  async function verify() {
+    const api = await loadTurnstile();
+    verification.hidden = false;
+    try {
+      return await new Promise((resolve, reject) => {
+        const fail = () => {
+          clearTimeout(timer);
+          reject(new Error(verificationError));
+          return true;
+        };
+        const timer = setTimeout(fail, 120000);
+        widgetId = api.render(verification, {
+          sitekey: verification.dataset.sitekey,
+          theme: "light",
+          size: verification.clientWidth < 300 ? "compact" : "flexible",
+          "response-field": false,
+          retry: "never",
+          callback(token) {
+            clearTimeout(timer);
+            if (token) resolve(token);
+            else fail();
+          },
+          "error-callback": fail,
+          "expired-callback": fail,
+          "timeout-callback": fail,
+        });
+      });
+    } finally {
+      clearWidget();
+    }
   }
 
   function validate() {
@@ -41,33 +101,56 @@
     status.classList.toggle("error", error);
     status.textContent = text;
   }
-  async function post(url, body) {
-    if (preview) return new Promise((resolve) => setTimeout(resolve, 650));
-    const response = await fetch(url, { method: "POST", body });
-    if (!response.ok) throw new Error("Ошибка отправки");
+  async function post(url, body, timeout) {
+    if (preview) {
+      await new Promise((resolve) => setTimeout(resolve, 650));
+      return { ok: true };
+    }
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), timeout);
+    try {
+      const response = await fetch(url, { method: "POST", body, signal: controller.signal });
+      const receipt = await response.json();
+      if (response.ok && receipt?.ok === true) return receipt;
+      if (response.status === 422 && receipt?.reason === "verification_failed") return receipt;
+      throw new Error(deliveryError);
+    } finally {
+      clearTimeout(timer);
+    }
   }
+
+  async function sendLead(data) {
+    // Retry only an explicit pre-delivery rejection, never an ambiguous network error.
+    for (let attempt = 0; attempt < 2; attempt++) {
+      if (!preview) {
+        message(attempt ? "Обновляем проверку…" : "Проверяем отправку…");
+        data.set("cf-turnstile-response", await verify());
+      }
+      message("Отправляем заявку…");
+      const receipt = await post(endpoint, data, 60000);
+      if (receipt.ok === true) return;
+    }
+    throw new Error(verificationError);
+  }
+
   form.onsubmit = async (event) => {
     event.preventDefault();
     if (submit.disabled) return;
     if (!validate()) return phone.focus();
     const data = new FormData(form);
-    if (!preview && !data.get("cf-turnstile-response")) {
-      message("Проверка безопасности ещё не завершена. Подождите секунду.", true);
-      return;
-    }
     const pdf = file.files[0];
     data.delete("pdf");
     if (pdf?.size) data.append("pdf_name", pdf.name);
-    submit.disabled = true;
+    submit.disabled = file.disabled = true;
+    phone.readOnly = form.elements.name.readOnly = true;
     submit.textContent = "Отправляем…";
-    message("Отправляем заявку…");
     try {
-      await post(endpoint, data);
-    } catch {
-      message("Не удалось отправить заявку. Попробуйте ещё раз чуть позже.", true);
-      submit.disabled = false;
+      await sendLead(data);
+    } catch (error) {
+      message(error.message === verificationError ? verificationError : deliveryError, true);
+      submit.disabled = file.disabled = false;
+      phone.readOnly = form.elements.name.readOnly = false;
       submit.textContent = initial;
-      window.turnstile?.reset();
       return;
     }
     form.hidden = true;
@@ -85,12 +168,13 @@
     documentData.append("contact", data.get("contact"));
     documentData.append("pdf", pdf);
     try {
-      await post(endpoint + "-pdf", documentData);
+      const receipt = await post(endpoint + "-pdf", documentData, 180000);
+      if (receipt.ok !== true) throw new Error(deliveryError);
       detail.textContent = preview
         ? "PDF выбран. Данные и файл остались в браузере."
         : "Заявка и файл успешно отправлены. Мы свяжемся с вами!";
     } catch {
-      detail.textContent = "Заявка отправлена. Файл не загрузился — пришлите его нам напрямую в Telegram.";
+      detail.textContent = "Заявка отправлена. Не удалось подтвердить загрузку файла — пришлите его нам напрямую в Telegram.";
     }
   };
 })();

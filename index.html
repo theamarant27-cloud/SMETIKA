@@ -126,7 +126,7 @@
     <link rel="stylesheet" href="css/responsive.css" />
     <script src="js/preview.js"></script>
     <script defer src="js/analytics.js"></script>
-    <script defer src="js/lead-form.js"></script>
+    <script defer src="js/lead-form.js?v=2"></script>
     <script type="module" src="js/main.js"></script>
     <script type="module" src="js/scenes/scene-manager.js"></script>
   </head>
@@ -1116,10 +1116,8 @@
                 type="text"
               />
               <div
-                class="cf-turnstile"
+                data-verification hidden
                 data-sitekey="0x4AAAAAADNQG9bgoMmeEzao"
-                data-theme="light"
-                data-size="flexible"
               ></div>
               <div data-form-status role="status" hidden></div>
               <button type="submit" class="btn">Получить мой бесплатный расчёт</button>
