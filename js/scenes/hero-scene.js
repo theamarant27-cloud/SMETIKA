@@ -78,7 +78,7 @@ export function build(T, scene, color) {
   }
   const white = basic(color("metal")),
     graphite = basic(color("panel")),
-    signal = basic(color("accent"));
+    signal = basic(color("scene-accent"));
   const seam = basic(0xcac6c4),
     dim = basic(0x5c5653),
     lip = basic(0xfffdfb);
@@ -150,13 +150,13 @@ export function build(T, scene, color) {
       plane.position.y = 0.19;
       layer.add(plane);
       labels.push(() => {
-        printLayer(c.getContext("2d"), i, color("accent"), color("panel"));
+        printLayer(c.getContext("2d"), i, color("scene-accent"), color("panel"));
         texture.needsUpdate = true;
       });
     }
   }
   function palette() {
-    signal.color.set(color("accent"));
+    signal.color.set(color("scene-accent"));
     white.color.set(color("metal"));
     graphite.color.set(color("panel"));
     labels.forEach((draw) => draw());

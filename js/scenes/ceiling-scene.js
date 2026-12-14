@@ -11,7 +11,7 @@ export function build(T, scene, color) {
   scene.add(key, new T.HemisphereLight(0xffffff, 0xb5a093, 1.75));
   const paint = new T.MeshStandardMaterial({ color: color("metal"), roughness: 0.46, metalness: 0.22 });
   const steel = new T.MeshStandardMaterial({ color: color("steel"), metalness: 0.44, roughness: 0.34 });
-  const accent = new T.MeshStandardMaterial({ color: color("accent"), roughness: 0.38, metalness: 0.12 });
+  const accent = new T.MeshStandardMaterial({ color: color("scene-accent"), roughness: 0.38, metalness: 0.12 });
   const mineral = new T.MeshStandardMaterial({ roughness: 0.99 });
   const texture = new T.TextureLoader().load("assets/images/textures/mineral.webp");
   texture.colorSpace = T.SRGBColorSpace;
