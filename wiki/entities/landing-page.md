@@ -1,106 +1,26 @@
 ---
-title: Лендинг (index.html)
+title: Лендинг SMETIKA
 category: entity
-updated: 2026-05-11
-sources: [index.html]
+updated: 2026-12-14
+sources: [index.html, js/lead-form.js, js/theme.js, LOCAL_PREVIEW.md, QA_REPORT.md]
 ---
 
-# Лендинг — index.html
+# Лендинг SMETIKA
 
-Единственный HTML-файл ~50 КБ. Нет сборки — правится напрямую, деплоится GitHub Actions на GitHub Pages.
+Редизайн в локальной ветке `redesign/industrial-ref` от `c0afa4f`. Ветка не опубликована. Действующая настройка GitHub Pages привязана к push в main или ручному запуску workflow.
 
----
+## Просмотр и материалы
 
-## Технологии
+Статическая разметка, отдельные CSS и JS, Inter Tight, Manrope и IBM Plex Mono в локальных WOFF2. Локальный Three.js отвечает за изометрический Hero и узел потолка. Резервные изображения для мобильных и reduced motion. Палитры current и reference задаются на html, временный переключатель отмечен комментарием TEMP_THEME_SWITCHER.
 
-- **Tailwind CDN** — `https://cdn.tailwindcss.com` (без сборки)
-- **Material Symbols** — Google Fonts (иконки)
-- **Vanilla JS** — inline `<script>` в конце файла
+[Локальный запуск](../../LOCAL_PREVIEW.md) · [Слоты и генерация](../../ASSETS_PROMPTS.md) · [Проверки](../../QA_REPORT.md).
 
----
+## Форма и аналитика
 
-## Форма заявки
+- Все шесть CTA ведут к одной форме. Поля name и contact обязательны, PDF необязателен, website скрыт. Проверяется 10–15 цифр после удаления пробелов, плюсов, скобок и дефисов.
+- На внешнем хосте включены Cloudflare Turnstile и Яндекс Метрика 109376168. В обычном локальном режиме на loopback JavaScript отключает внешние вызовы и имитирует отправку.
+- Первый POST отправляет name, contact, website, cf-turnstile-response и при наличии файла pdf_name. Поле company отсутствует. Метки UTM доступны Метрике в URL страницы и не входят в FormData.
+- Второй POST отправляет name, contact и бинарный pdf после успеха первого. При ошибке файла сохраняется статус принятой заявки, предлагается прямая связь через Telegram.
+- Прямой контакт — @DAmarketolog, почта — daniil@smetika.pro. Ссылки на продуктового бота нет.
 
-```html
-<form data-lead-form="">
-  <input name="name"    required>          <!-- Имя -->
-  <input name="contact" data-contact-input required>  <!-- Телефон -->
-  <input name="company">                   <!-- Компания (опц.) -->
-  <input name="website" class="hidden">    <!-- Honeypot (антиспам) -->
-  <input name="pdf"     type="file" accept=".pdf">    <!-- PDF (опц.) -->
-</form>
-```
-
-### Валидация телефона
-
-```js
-/^\d{10,15}$/.test(value.replace(/[\s\-\(\)\+]/g, ""))
-```
-
-Принимает любой формат с 10–15 цифрами. Срабатывает на `blur` и блокирует submit при невалидном значении.
-
----
-
-## Логика отправки (двухшаговая)
-
-```
-Шаг 1: POST WEBHOOK_URL
-  FormData: name, contact, company, website, pdf_name (если PDF выбран)
-  PDF поле УДАЛЕНО из FormData
-
-Шаг 2 (только если PDF выбран):
-  POST PDF_WEBHOOK_URL
-  FormData: name, contact, pdf (бинарный файл)
-```
-
-**Важно:** `pdfFile` захватывается до `form.reset()` — File-объект остаётся валидным.
-
-### Константы (строки ~595–597)
-
-```js
-const WEBHOOK_URL     = "https://izoweliqijum.app.n8n.cloud/webhook/landing-form";
-const PDF_WEBHOOK_URL = "https://izoweliqijum.app.n8n.cloud/webhook/landing-form-pdf";
-```
-
-### Статусы UI
-
-| Состояние | Сообщение |
-|-----------|----------|
-| Шаг 1 идёт | "Отправляем заявку..." |
-| Шаг 1 ок, нет PDF | "Заявка отправлена. Мы свяжемся..." |
-| Шаг 1 ок, PDF загружается | "Заявка принята! Загружаем файл..." |
-| Шаг 2 ок | "Заявка и файл успешно отправлены. Мы свяжемся с вами!" |
-| Шаг 2 ошибка | "Заявка отправлена. Файл не загрузился — пришлите в Telegram." |
-| Шаг 1 ошибка | "Не удалось отправить заявку." |
-
----
-
-## Футер — контакты
-
-Строки ~572–575:
-- `daniil@smetika.pro` — Material Symbol `mail` (18px) + flex
-- `@DAmarketolog` — inline SVG Telegram logo (22px) + flex
-
----
-
-## Деплой
-
-GitHub Actions (`.github/workflows/deploy-pages.yml`):
-- Триггер: push в `main`
-- Деплоит весь корень репо (`path: '.'`) на GitHub Pages
-- CNAME: `smetika.pro`
-
----
-
-## Известные quirks
-
-- n8n возвращает 500 при получении пустого `pdf` поля → решение: `formData.delete("pdf")` перед отправкой
-- `window.SMETIKA_API_BASE_URL` — устаревший механизм старого Express-бэкенда, больше не используется
-
----
-
-## Связанные страницы
-
-- [[concepts/lead-flow]] — полный путь заявки
-- [[concepts/pdf-flow]] — поток PDF
-- [[entities/n8n-workflows]] — куда уходят данные
+Связанные страницы — [[concepts/lead-flow]], [[concepts/pdf-flow]], [[entities/n8n-workflows]].

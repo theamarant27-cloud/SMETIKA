@@ -1,8 +1,8 @@
 ---
 title: Путь заявки (Lead Flow)
 category: concept
-updated: 2026-05-11
-sources: [index.html, n8n workflows XhWUaX1NSLH1yrrx]
+updated: 2026-12-14
+sources: [index.html, js/lead-form.js, n8n workflows XhWUaX1NSLH1yrrx]
 ---
 
 # Путь заявки (Lead Flow)
@@ -22,7 +22,7 @@ sources: [index.html, n8n workflows XhWUaX1NSLH1yrrx]
   ✓ → продолжить
         │
         ▼
-[FormData: name, contact, company, website, pdf_name?]
+[FormData: name, contact, cf-turnstile-response, website, pdf_name?]
 FormData.delete("pdf")  ← PDF удаляется из основного запроса
         │
         ▼
@@ -30,13 +30,13 @@ POST https://izoweliqijum.app.n8n.cloud/webhook/landing-form
         │
         ├─ HTTP 500 → "Не удалось отправить заявку."
         │
-        └─ HTTP 200 → form.reset(), кнопка разблокирована
+        └─ HTTP 200 → скрытие формы и подтверждение заявки
                 │
                 ▼
         [n8n: Webhook нода]
                 │
                 ▼
-        [n8n: IF Антиспам]
+        [n8n: Проверка Turnstile и IF Антиспам]
           body.website == ""?
           ✗ → тихо завершить (спам)
           ✓ → продолжить
@@ -57,7 +57,7 @@ POST https://izoweliqijum.app.n8n.cloud/webhook/landing-form
 
 ## Honeypot (антиспам)
 
-Поле `<input name="website" class="hidden">` — скрытое от пользователей. Боты заполняют его; n8n проверяет в IF-ноде. Если `website != ""` — запрос тихо игнорируется.
+Поле `<input name="website" class="sr">` — скрытое от пользователей. Боты заполняют его; n8n проверяет в IF-ноде. Если `website != ""` — запрос тихо игнорируется.
 
 ---
 
@@ -67,7 +67,7 @@ POST https://izoweliqijum.app.n8n.cloud/webhook/landing-form
 |------|-------------|---------|
 | `name` | да | Имя пользователя |
 | `contact` | да | Номер телефона |
-| `company` | нет | Название компании |
+| `cf-turnstile-response` | да | Токен Turnstile |
 | `website` | нет | Honeypot (должно быть пустым) |
 | `pdf_name` | нет | Имя прикреплённого файла |
 

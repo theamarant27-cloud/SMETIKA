@@ -1,8 +1,8 @@
 ---
 title: Путь PDF файла (PDF Flow)
 category: concept
-updated: 2026-05-11
-sources: [index.html, n8n workflow mZyxVHENCCPr6D70]
+updated: 2026-12-14
+sources: [index.html, js/lead-form.js, n8n workflow mZyxVHENCCPr6D70]
 ---
 
 # Путь PDF файла (PDF Flow)
@@ -53,13 +53,7 @@ POST https://izoweliqijum.app.n8n.cloud/webhook/landing-form-pdf
 
 ## Ключевая деталь реализации
 
-```js
-// Захватываем File-объект ДО form.reset()
-const pdfFile = fileInput?.files?.[0] ?? null;
-
-// ...после form.reset() pdfFile всё ещё валиден
-// File-объект в JS остаётся в памяти независимо от reset()
-```
+До первого POST обработчик сохраняет выбранный File отдельно, удаляет бинарное поле из основной FormData и добавляет pdf_name. После успеха форму скрывают и при наличии непустого файла собирают новый запрос.
 
 ---
 

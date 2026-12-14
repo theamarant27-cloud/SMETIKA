@@ -39,3 +39,7 @@ Append-only хронологический лог. Формат: `## [YYYY-MM-DD
 - Заменён внешний аватар (Google CDN) на inline SVG Telegram в секции "Или напишите нам"
 
 Обновлена страница: `entities/landing-page.md`
+
+## [2026-12-14] update | Локальный редизайн лендинга
+
+Ветка `redesign/industrial-ref`. Две палитры, две сцены Three.js, локальные WOFF2, процедурная графика и сохранённая двухэтапная форма. Внешние отправки не проводились. [Проверки](../QA_REPORT.md) и [локальный запуск](../LOCAL_PREVIEW.md). Обновлены [[entities/landing-page]], [[concepts/lead-flow]] и [[concepts/pdf-flow]].
