@@ -1,0 +1,481 @@
+@media (max-width: 1100px) {
+  .wide a:nth-child(3) {
+    display: none;
+  }
+  .hero {
+    min-height: 620px;
+  }
+  .cards {
+    margin: 22px 0 0;
+  }
+  .sheets {
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+  }
+  .sheets article {
+    padding: 24px;
+  }
+  .sheets article:nth-child(-n + 2) {
+    transform: none;
+  }
+  .sheets article:nth-child(3) {
+    transform: translateY(8%) rotate(-3deg);
+  }
+  .ceiling .wrap {
+    padding-top: 170px;
+  }
+  .cols.four,
+  .facts {
+    grid-template-columns: 1fr 1fr;
+  }
+  #cta .wrap {
+    grid-template-columns: 50% 50%;
+  }
+  .pitch {
+    width: 80%;
+  }
+  .pitch h2 {
+    font-size: 4.4vw;
+  }
+  .offer {
+    width: 38%;
+  }
+  .scene-tag {
+    top: 55%;
+  }
+}
+@media (max-width: 900px) {
+  .wide {
+    display: none;
+  }
+  .hero {
+    min-height: 570px;
+  }
+  .hero-note {
+    font-size: 9px;
+  }
+  .hero-scene {
+    bottom: 0;
+  }
+  .offer {
+    width: 42%;
+    margin-top: 22px;
+  }
+  .scene-tag {
+    display: none;
+  }
+  .cards article {
+    width: 44%;
+    padding: 24px;
+  }
+  .matrix .cad {
+    height: 16vw;
+  }
+  .intro {
+    display: block;
+  }
+  .intro p {
+    width: 100%;
+    margin-top: 20px;
+  }
+  .cols:not(.four) {
+    grid-template-columns: 1fr 1fr;
+  }
+  .problems,
+  .stat-copy {
+    margin: 0;
+    padding: 0;
+  }
+  .problems {
+    margin-top: 35px;
+  }
+  .kpi .label {
+    position: static;
+  }
+  .kpi {
+    padding-top: 40px;
+  }
+  .plot {
+    width: 100%;
+  }
+  .footer-info {
+    flex-wrap: wrap;
+  }
+  #faq {
+    grid-template-columns: 1fr;
+  }
+  .paper {
+    padding: 22px;
+    margin: 0;
+  }
+  .paper:before {
+    transform: rotate(-1.5deg);
+  }
+}
+@media (max-width: 767px) {
+  :root {
+    --gutter: 19px;
+    --gap: 22px;
+    --air: 58px;
+  }
+  .top {
+    padding-top: 16px;
+  }
+  .menu-toggle {
+    width: 40px;
+    height: 40px;
+  }
+  .wordmark {
+    font-size: 26px;
+    position: static;
+    transform: none;
+  }
+  .top {
+    gap: 11px;
+  }
+  .top > .btn {
+    font-size: 11px;
+    min-height: 40px;
+    padding: 0 10px;
+    gap: 7px;
+  }
+  .hero {
+    display: flex;
+    flex-direction: column;
+    padding: 0;
+    min-height: unset;
+  }
+  .hero-copy {
+    padding-top: 90px;
+  }
+  h1 {
+    font-size: 9.6vw;
+    line-height: 1;
+    letter-spacing: -0.035em;
+  }
+  h1 span {
+    display: block;
+  }
+  h1 br:first-of-type {
+    display: none;
+  }
+  .offer {
+    margin-top: 65vw;
+    width: 100%;
+    text-align: left;
+    display: grid;
+    gap: 18px;
+  }
+  .offer .btn {
+    margin: 0;
+    justify-self: start;
+  }
+  .hero-scene {
+    background-image: url("../assets/images/fallbacks/hero-mobile.webp");
+    left: 75%;
+    width: 160%;
+    top: calc(90px + 21vw);
+    bottom: auto;
+  }
+  .hero-note {
+    position: static;
+    margin: 24px auto;
+    transform: none;
+    display: grid;
+    gap: 5px;
+    font-size: 10px;
+  }
+  .label {
+    margin-bottom: 26px;
+  }
+  .lead {
+    font-size: 23px;
+  }
+  .numbers {
+    display: grid;
+    gap: 16px;
+    font-size: 49px;
+    margin: 36px 0;
+  }
+  .numbers div {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-top: 1px solid #1115;
+    padding-top: 10px;
+  }
+  .numbers span {
+    width: 44%;
+    margin: 0;
+  }
+  .kpi {
+    padding-bottom: 110px;
+  }
+  .steps-edge {
+    width: 90%;
+    height: 65px;
+  }
+  h2 {
+    font-size: 10.5vw;
+  }
+  h2.medium {
+    font-size: 36px;
+  }
+  .cards {
+    margin-right: calc(-1 * var(--gutter));
+    padding-right: var(--gutter);
+  }
+  .cards article {
+    width: min(86%, 355px);
+    padding: 18px;
+  }
+  .cards .cad {
+    height: 172px;
+  }
+  .lined:before {
+    height: 30px;
+  }
+  .map-tabs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    font-size: 11px;
+  }
+  .map-tabs button {
+    text-align: left;
+  }
+  .plot {
+    aspect-ratio: 1.12;
+  }
+  .plot button {
+    font: 500 12px/1.18 Manrope;
+    max-width: 100px;
+    white-space: normal;
+    padding: 4px;
+  }
+  .bridge {
+    margin-top: 28px;
+  }
+  .cols:not(.four),
+  .pair,
+  .sheets {
+    grid-template-columns: 1fr;
+    margin-top: 30px;
+    row-gap: 26px;
+  }
+  .facts {
+    row-gap: 12px;
+    margin-top: 24px;
+  }
+  .facts p {
+    font-size: 14px;
+  }
+  .glass .cad {
+    height: 90px;
+  }
+  .glass small {
+    font-size: 10px;
+  }
+  .sheets {
+    gap: 12px;
+  }
+  .sheets article:nth-child(n) {
+    transform: none;
+    padding: 20px;
+  }
+  .sheets article:nth-child(3) {
+    transform: rotate(-1.5deg);
+  }
+  .sheets article:nth-child(4) {
+    transform: translateY(22px);
+  }
+  .sheets article i {
+    height: 17vw;
+    max-height: 80px;
+  }
+  #roadmap,
+  #who {
+    margin-top: 55px;
+  }
+  .ceiling {
+    height: 110vw;
+    min-height: 435px;
+  }
+  .ceiling .scene {
+    background-image: url("../assets/images/fallbacks/connector-mobile.webp");
+  }
+  .ceiling .wrap {
+    padding-top: 86px;
+  }
+  .ceiling h2 {
+    font-size: 27px;
+  }
+  .ruler {
+    margin: 10vw 0;
+    height: 32px;
+  }
+  .matrix {
+    grid-template-columns: 1fr 1fr;
+    gap: 22px 12px;
+    padding: 14px;
+  }
+  .matrix h2 {
+    grid-column: 1/-1;
+    max-width: none;
+    font-size: 28px;
+  }
+  .matrix h3 {
+    font-size: 15px;
+    min-height: 2.2em;
+  }
+  .matrix .cad {
+    height: 26vw;
+    width: 82%;
+  }
+  .matrix a span {
+    width: 29px;
+    height: 23px;
+    font-size: 16px;
+  }
+  .reviews {
+    padding-top: 35px;
+  }
+  .reviews h2 {
+    margin-bottom: 50px;
+  }
+  .reviews .track {
+    margin: 0;
+  }
+  .reviews .arrows {
+    position: static;
+    max-width: none;
+  }
+  .reviews article {
+    width: 100%;
+  }
+  .prices article {
+    padding: 22px;
+  }
+  .prices {
+    margin-bottom: 45px;
+  }
+  table {
+    margin: 25px 0;
+  }
+  td {
+    font-size: 14px;
+  }
+  td div:first-child {
+    font-size: 23px;
+  }
+  .cols.four {
+    grid-template-columns: 1fr;
+  }
+  .four .cad {
+    float: right;
+    width: 60px;
+  }
+  .infrastructure aside {
+    margin-block: 32px 52px;
+  }
+  #cta {
+    background-size:
+      auto,
+      100% auto;
+    background-position: center, bottom;
+    background-image:
+      linear-gradient(180deg, var(--accent) 0 61%, transparent 61%), url("../assets/images/generated/cta.webp");
+  }
+  #cta .wrap {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 32px;
+    padding-block: 50px;
+  }
+  #cta:before {
+    inset: 0 0 44% 0;
+  }
+  .pitch {
+    width: 84%;
+  }
+  .pitch h2 {
+    font-size: 8.6vw;
+  }
+  .paper {
+    padding: 28px 15px;
+  }
+  .paper:before {
+    transform: none;
+  }
+  form .btn {
+    width: 100%;
+  }
+  form input:not(.sr) {
+    font-size: 16px;
+  }
+  .signature {
+    padding: 32px 0 52px;
+    font-size: 19vw;
+  }
+  .footer-info {
+    display: grid;
+    gap: 24px;
+  }
+  .bottom {
+    gap: 12px;
+  }
+  .bottom i {
+    width: 28%;
+  }
+  .bottom small {
+    font-size: 10px;
+  }
+  dialog {
+    padding: 18px;
+  }
+}
+@media (max-width: 370px) {
+  .top > .btn:after {
+    display: none;
+  }
+  .wordmark {
+    font-size: 22px;
+  }
+  .top > .btn {
+    font-size: 10px;
+  }
+  .paper {
+    padding-inline: 10px;
+  }
+  .btn {
+    font-size: 12px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation: none !important;
+    transition: none !important;
+  }
+}
+@media (max-width: 767px) {
+  .hero-note span:first-child,
+  .hero-note span + span {
+    max-width: none;
+    text-align: left;
+  }
+  .hero-scene {
+    mask-image: linear-gradient(black 90%, transparent);
+  }
+}
+@media (min-width: 768px) and (max-width: 1023px) {
+  .hero-note span + span {
+    max-width: 25%;
+  }
+  .hero-note span:first-child {
+    max-width: 34%;
+  }
+  .cards article {
+    width: 46%;
+  }
+}
