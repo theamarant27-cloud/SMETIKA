@@ -1007,6 +1007,9 @@ article p,
   font-size: 0.92em;
   margin-top: 8px;
 }
+.prices article + article > p {
+  font-size: calc(0.92em + 1px);
+}
 .prices ul {
   list-style: none;
   width: 100%;
