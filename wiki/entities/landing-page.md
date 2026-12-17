@@ -1,13 +1,13 @@
 ---
 title: Лендинг SMETIKA
 category: entity
-updated: 2026-12-14
-sources: [index.html, js/lead-form.js, js/preview.js, LOCAL_PREVIEW.md, QA_REPORT.md]
+updated: 2026-12-17
+sources: [index.html, privacy/index.html, consent/index.html, js/analytics.js, js/lead-form.js, js/preview.js, LOCAL_PREVIEW.md, QA_REPORT.md]
 ---
 
 # Лендинг SMETIKA
 
-Редизайн в локальной ветке `redesign/industrial-ref` от `c0afa4f`. Ветка не опубликована. Действующая настройка GitHub Pages привязана к push в main или ручному запуску workflow.
+Редизайн в локальной ветке `redesign/industrial-ref` от `c0afa4f`. Юридические страницы подготовлены локально. Действующая настройка GitHub Pages привязана к push в main или ручному запуску workflow.
 
 ## Просмотр и материалы
 
@@ -15,10 +15,14 @@ sources: [index.html, js/lead-form.js, js/preview.js, LOCAL_PREVIEW.md, QA_REPOR
 
 [Локальный запуск](../../LOCAL_PREVIEW.md) · [Слоты и генерация](../../ASSETS_PROMPTS.md) · [Проверки](../../QA_REPORT.md).
 
+## Документы и форма
+
+Страницы `/privacy` и `/consent` содержат редакцию 1.0 от 16.12.2026 для самозанятого. При отправке проверяется обязательное согласие. Ссылка на документ открывается отдельно. Чекбокс без атрибута name не расширяет payload. Ограничения перед публикацией перечислены в [отчёте](../../QA_REPORT.md).
+
 ## Форма и аналитика
 
 - Все шесть CTA ведут к одной форме. Поля name и contact обязательны, PDF необязателен, website скрыт. Проверяется 10–15 цифр после удаления пробелов, плюсов, скобок и дефисов.
-- На внешнем хосте включены Cloudflare Turnstile и Яндекс Метрика 109376168. В обычном локальном режиме на loopback JavaScript отключает внешние вызовы и имитирует отправку.
+- На внешнем хосте Turnstile загружается при отправке формы. Яндекс Метрика 109376168 включается после явного разрешения в баннере cookie, изменить выбор можно из подвала. В обычном локальном режиме на loopback JavaScript отключает внешние вызовы и имитирует отправку.
 - Первый POST отправляет name, contact, website, cf-turnstile-response и при наличии файла pdf_name. Поле company отсутствует. Метки UTM доступны Метрике в URL страницы и не входят в FormData.
 - Второй POST отправляет name, contact и бинарный pdf после успеха первого. При ошибке файла сохраняется статус принятой заявки, предлагается прямая связь через Telegram.
 - Прямой контакт — @DAmarketolog, почта — daniil@smetika.pro. Ссылки на продуктового бота нет.

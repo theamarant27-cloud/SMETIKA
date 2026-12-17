@@ -1,4 +1,4 @@
-if (!window.smetikaPreview) {
+function startMetrika() {
   (function (m, e, t, r, i, k, a) {
     m[i] =
       m[i] ||
@@ -29,3 +29,33 @@ if (!window.smetikaPreview) {
     trackLinks: true,
   });
 }
+
+(() => {
+  const banner = document.querySelector(".cookies");
+  const settings = document.querySelector("[data-cookie-settings]");
+  const key = "smetika_analytics";
+  let choice = document.cookie.split("; ").find((item) => item.startsWith(key + "="))?.split("=")[1];
+  settings.hidden = false;
+  banner.hidden = choice === "all" || choice === "essential";
+  if (choice === "all" && window.smetikaPreview === false) startMetrika();
+
+  const footer = settings.closest("footer");
+  settings.onclick = () => {
+    footer.before(banner);
+    banner.hidden = false;
+    banner.querySelector("button").focus();
+  };
+  for (const button of banner.querySelectorAll("button")) {
+    button.onclick = () => {
+      const next = button.dataset.cookies;
+      document.cookie = key + "=" + next + "; Path=/; SameSite=Lax";
+      if (window.smetikaPreview === false && choice !== next) {
+        if (next === "all") startMetrika();
+        else if (choice === "all") window.ym?.(109376168, "destruct");
+      }
+      choice = next;
+      banner.hidden = true;
+      if (banner.nextElementSibling === footer) settings.focus();
+    };
+  }
+})();

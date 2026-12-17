@@ -1187,7 +1187,7 @@ form {
 form label {
   font-weight: 600;
 }
-form input:not(.sr),
+form input:not(.sr, [type="checkbox"]),
 .file {
   display: block;
   width: 100%;
@@ -1231,6 +1231,83 @@ input[aria-invalid="true"] {
 [data-cta-success] {
   margin-block: 40px;
 }
+/* Personal data and analytics choices remain independent. */
+.consent {
+  line-height: 1.45;
+}
+.consent label {
+  display: grid;
+  grid-template-columns: 21px 1fr;
+  gap: 10px;
+  cursor: pointer;
+}
+.consent input {
+  width: 21px;
+  height: 21px;
+  margin: 0;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+.consent input[aria-invalid="true"] {
+  outline: 2px solid var(--accent);
+  outline-offset: 0;
+  box-shadow: 0 0 0 6px color-mix(in srgb, var(--accent) 17%, transparent);
+}
+.consent a, .cookies a {
+  text-decoration: underline;
+  text-underline-offset: 0.16em;
+}
+.consent a:hover {
+  text-decoration-color: var(--accent);
+  text-decoration-thickness: 2px;
+}
+.consent p {
+  margin: 8px 0 0 31px;
+  color: var(--muted);
+  font: 400 clamp(12px, 0.86vw, 15px)/1.45 var(--mono);
+}
+#consent-error {
+  color: var(--danger);
+  font: 650 14px/1.4 Manrope, sans-serif;
+}
+.legal-links {
+  max-width: 32ch;
+}
+.cookies {
+  color: var(--light);
+  background: var(--deep);
+  font-size: 14px;
+}
+.cookies .wrap, .cookies .wrap > div {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.cookies .wrap {
+  justify-content: space-between;
+  padding-block: 14px;
+  flex-wrap: wrap;
+}
+.cookies p {
+  flex: 1 1 32em;
+}
+.cookies button {
+  border: 1px solid var(--silver);
+  padding: 10px 14px;
+  min-height: 44px;
+  font: 600 14px/1.25 var(--display);
+}
+.cookies [data-cookies="all"] {
+  background: var(--accent);
+  color: var(--button-ink);
+  border-color: var(--accent);
+}
+@media (max-width: 480px) {
+  .cookies .wrap > div { width: 100%; }
+  .cookies button { flex: auto; padding-inline: 6px; }
+  .consent p { margin-left: 0; }
+}
+
 /* Colophon */
 footer {
   overflow: hidden;

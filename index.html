@@ -122,16 +122,27 @@
       crossorigin
     />
     <link rel="stylesheet" href="css/fonts.css" />
-    <link rel="stylesheet" href="css/site.css" />
+    <link rel="stylesheet" href="css/site.css?v=2" />
     <link rel="stylesheet" href="css/responsive.css" />
     <script src="js/preview.js"></script>
-    <script defer src="js/analytics.js"></script>
-    <script defer src="js/lead-form.js?v=2"></script>
-    <script type="module" src="js/main.js"></script>
+    <script defer src="js/analytics.js?v=2"></script>
+    <script defer src="js/lead-form.js?v=3"></script>
+    <script type="module" src="js/main.js?v=2"></script>
     <script type="module" src="js/scenes/scene-manager.js"></script>
   </head>
   <body>
-    <noscript><img src="https://mc.yandex.ru/watch/109376168" hidden alt="" /></noscript>
+    <aside class="cookies" aria-label="Настройки cookie" hidden>
+      <div class="wrap">
+        <p>
+          Обязательные cookie нужны для работы сайта. С вашего согласия Яндекс Метрика поможет нам
+          понять, как вы пользуетесь сайтом. <a href="/privacy#section-7" target="_blank" rel="noopener noreferrer">Подробнее</a>
+        </p>
+        <div>
+          <button type="button" data-cookies="essential">Только обязательные</button>
+          <button type="button" data-cookies="all">Принять все</button>
+        </div>
+      </div>
+    </aside>
     <header>
       <div class="wrap top">
         <button class="menu-toggle" aria-label="Меню" aria-expanded="false" aria-controls="menu">
@@ -1120,6 +1131,22 @@
                 data-sitekey="0x4AAAAAADNQG9bgoMmeEzao"
               ></div>
               <div data-form-status role="status" hidden></div>
+              <div class="consent">
+                <label for="personal-consent">
+                  <input type="checkbox" id="personal-consent" required autocomplete="off" />
+                  <span>
+                    Даю <a href="/consent" target="_blank" rel="noopener noreferrer">согласие на обработку персональных данных</a>
+                    для расчёта сметы и обратной связи по заявке
+                  </span>
+                </label>
+                <p>
+                  Ознакомлен(а) с <a href="/privacy" target="_blank" rel="noopener noreferrer">Политикой обработки персональных данных</a>.
+                  Загружаемый PDF не содержит ПДн третьих лиц без их согласия.
+                </p>
+                <p id="consent-error" role="alert" hidden>
+                  Подтвердите согласие на обработку персональных данных, чтобы отправить заявку
+                </p>
+              </div>
               <button type="submit" class="btn">Получить мой бесплатный расчёт</button>
               <p>
                 Без обязательств. Без регистрации. Первый расчёт бесплатно. Берём на внедрение не более 3
@@ -1155,7 +1182,11 @@
           <a href="#pricing">Тарифы</a>
           <a href="#faq">FAQ</a>
         </nav>
-        <button data-policy-open>Политика конфиденциальности</button>
+        <nav aria-label="Документы и настройки" class="legal-links">
+          <a href="/privacy" target="_blank" rel="noopener noreferrer">Политика обработки персональных данных</a>
+          <a href="/consent" target="_blank" rel="noopener noreferrer">Согласие на обработку персональных данных</a>
+          <button type="button" data-cookie-settings hidden>Настройки cookie</button>
+        </nav>
         <div>
           <a href="mailto:daniil@smetika.pro">daniil@smetika.pro</a>
           <a href="https://t.me/DAmarketolog">@DAmarketolog ↗</a>
@@ -1166,19 +1197,6 @@
         <small>© 2026 SMETIKA. Все права защищены.</small>
       </div>
     </footer>
-    <dialog id="policy" aria-label="Политика конфиденциальности">
-      <button data-policy-close aria-label="Закрыть">×</button>
-      <h3>Политика конфиденциальности</h3>
-      <p>
-        Smetika обрабатывает загруженные чертежи и контактные данные исключительно для расчёта сметы и связи с
-        вами. Файлы не передаются третьим лицам и не используются для обучения моделей без отдельного согласия.
-      </p>
-      <p>
-        При внедрении «под ключ» система разворачивается на изолированном сервере (VPS): доступ к данным есть
-        только у вашей компании. По запросу подписываем NDA до начала работ.
-      </p>
-      <p>Черновик документа - заменить на юридически выверенную редакцию перед публикацией.</p>
-    </dialog>
     <dialog id="zoom" aria-label="Снимок экрана">
       <button aria-label="Закрыть">×</button>
       <img alt="" />

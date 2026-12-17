@@ -1,5 +1,15 @@
 (() => {
   const form = document.querySelector("[data-lead-form]");
+  // The unnamed checkbox gates both requests without changing the n8n payload.
+  const consent = form.querySelector("#personal-consent");
+  const consentError = form.querySelector("#consent-error");
+  consent.addEventListener("change", () => {
+    if (consent.checked) {
+      consent.removeAttribute("aria-invalid");
+      consent.removeAttribute("aria-describedby");
+      consentError.hidden = true;
+    }
+  });
   const phone = form.elements.contact;
   const file = form.elements.pdf;
   const label = form.querySelector("[data-file-label]");
@@ -13,7 +23,6 @@
   const preview = window.smetikaPreview;
   if (preview) {
     document.querySelector("[data-preview]").hidden = false;
-    submit.textContent = "Проверить отправку локально";
   }
   const verification = form.querySelector("[data-verification]");
   const verificationError = "Проверка не пройдена. Повторите отправку или напишите нам в Telegram.";
@@ -136,19 +145,27 @@
   form.onsubmit = async (event) => {
     event.preventDefault();
     if (submit.disabled) return;
+    if (!consent.checked) {
+      consent.setAttribute("aria-invalid", "true");
+      consent.setAttribute("aria-describedby", consentError.id);
+      consentError.hidden = false;
+      consent.focus();
+      return;
+    }
+    if (!form.reportValidity()) return;
     if (!validate()) return phone.focus();
     const data = new FormData(form);
     const pdf = file.files[0];
     data.delete("pdf");
     if (pdf?.size) data.append("pdf_name", pdf.name);
-    submit.disabled = file.disabled = true;
+    submit.disabled = file.disabled = consent.disabled = true;
     phone.readOnly = form.elements.name.readOnly = true;
     submit.textContent = "Отправляем…";
     try {
       await sendLead(data);
     } catch (error) {
       message(error.message === verificationError ? verificationError : deliveryError, true);
-      submit.disabled = file.disabled = false;
+      submit.disabled = file.disabled = consent.disabled = false;
       phone.readOnly = form.elements.name.readOnly = false;
       submit.textContent = initial;
       return;
@@ -177,4 +194,7 @@
       detail.textContent = "Заявка отправлена. Не удалось подтвердить загрузку файла — пришлите его нам напрямую в Telegram.";
     }
   };
+  // Prioritize the inline consent message even when other fields are empty.
+  // Native constraints still apply via reportValidity and if JS is unavailable.
+  form.noValidate = true;
 })();

@@ -14,7 +14,6 @@ document.addEventListener("keydown", (e) => {
     toggle.focus();
   }
 });
-document.querySelector("[data-policy-open]").onclick = () => document.querySelector("#policy").showModal();
 for (const dialog of document.querySelectorAll("dialog")) {
   dialog.querySelector("button").onclick = () => dialog.close();
   dialog.onclick = (e) => {
